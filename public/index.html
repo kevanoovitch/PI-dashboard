@@ -14,6 +14,8 @@ header svg{color:#8ce5ce}
 time{margin-left:auto}
 h1{font-size:clamp(38px,7vw,62px);letter-spacing:-.05em;margin:48px 0 24px}
 a{position:relative;overflow:hidden;padding:clamp(20px,5vw,36px);background:#d7f0dd;color:#133831;text-decoration:none;border-radius:24px;min-height:180px;transition:background .2s}
+.expenses{background:#ffdfaa;color:#552e1a;margin-top:18px}
+.expenses:hover,.expenses:focus-visible{background:#ffd18b}
 a:hover,a:focus-visible{background:#a7e7c7;outline:3px solid white;outline-offset:4px}
 strong{font-size:clamp(24px,5vw,34px);letter-spacing:-.04em}
 span{display:block;font-size:15px;margin-top:3px}
@@ -35,6 +37,18 @@ pi-server <time></time>
 <path d="M14 23v30q0 12 9 12t9-12V23M23 23v96M139 119V26q-14 16-12 49h12" fill="none" stroke="#236052" stroke-width="5" stroke-linecap="round"/>
 <path d="M81 64Q54 62 59 36Q88 41 81 64M83 64Q82 42 108 44Q104 67 83 64" fill="#368561"/>
 <circle cx="77" cy="80" r="20" fill="#ef7954"/><circle cx="98" cy="78" r="12" fill="#ffc15b"/>
+</svg>
+</a>
+<a class="expenses" href="https://pi-server.tail585872.ts.net:9443/">
+<div><strong>Expense map ↗</strong><span>Savings, bills &amp; subscriptions</span></div>
+<svg class="art" viewBox="0 0 160 140" aria-hidden="true">
+<path d="M27 29L80 70 137 30M80 70L32 112M80 70L130 108" fill="none" stroke="#985833" stroke-width="5"/>
+<circle cx="27" cy="29" r="20" fill="#dc7041"/>
+<circle cx="137" cy="30" r="13" fill="#985833"/>
+<circle cx="32" cy="112" r="14" fill="#fff6da"/>
+<circle cx="130" cy="108" r="22" fill="#efa33d"/>
+<circle cx="80" cy="70" r="35" fill="#fff6da"/>
+<text x="80" y="79" text-anchor="middle" fill="#824329" font-size="29" font-weight="700">kr</text>
 </svg>
 </a>
 <footer>Private · Tailscale</footer>
