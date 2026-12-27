@@ -22,6 +22,17 @@ span{display:block;font-size:15px;margin-top:3px}
 .art{margin-left:auto;width:27%;transform:rotate(-14deg)}
 footer{margin-top:24px;font-size:13px}
 h2{margin:36px 0 4px;font-size:23px}article{display:flex;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid #33454e}article div{flex:1}small,summary,li{font-size:14px;color:#abc1ca}summary{cursor:pointer;margin-top:8px}button{color:#8ce5ce;background:transparent;border:1px solid #548f84;padding:10px 14px;border-radius:20px;cursor:pointer}button:disabled{opacity:.55}ul{padding-left:16px}article span{font-size:14px}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 8px}
+#metrics div{background:#192b35;border:1px solid #33454e;border-radius:16px;padding:16px}
+#metrics b{display:block;font-size:26px;margin:6px 0;font-variant-numeric:tabular-nums}
+#metrics small{display:block;font-size:13px}
+#metrics meter{width:100%;height:10px;margin-top:8px;display:block}
+#metrics meter[hidden]{display:none}
+#metrics meter::-webkit-meter-optimum-value{background:#8ce5ce}
+#metrics meter::-moz-meter-bar{background:#8ce5ce}
+#uptime{margin-left:auto;font-weight:400}
+#system-title{display:flex;align-items:baseline}
+@media(max-width:680px){#metrics{grid-template-columns:repeat(2,1fr)}}
 </style>
 <main>
 <header>
@@ -52,6 +63,15 @@ pi-server <time></time>
 <text x="80" y="79" text-anchor="middle" fill="#824329" font-size="29" font-weight="700">kr</text>
 </svg>
 </a>
+<h2 id="system-title">Pi system <small id="uptime"></small></h2>
+<section id="metrics" aria-labelledby="system-title">
+<div>CPU usage<b>—</b><small>Checking…</small><meter hidden max="100" aria-label="CPU usage"></meter></div>
+<div>Temperature<b>—</b><small>Checking…</small></div>
+<div>Memory<b>—</b><small>Checking…</small><meter hidden max="100" aria-label="Memory"></meter></div>
+<div>Disk space used<b>—</b><small>Checking…</small><meter hidden max="100" aria-label="Disk space used"></meter></div>
+</section>
+<small id="metrics-time">Reading system metrics…</small>
+<script src="metrics.js" defer></script>
 <h2>Pi backups</h2>
 <small>Verified snapshots on pi-server · Times shown in your time zone</small>
 <section id="backups">Checking backups…</section>
