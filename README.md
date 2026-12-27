@@ -16,7 +16,7 @@ It briefly recreates the container on loopback with the same Docker volume.
 Follow any Tailscale HTTPS enablement prompt. Allow only intended users on TCP 443 and 8443.
 Check the host printed by Serve matches the link in public/index.html.
 Test both pages on cellular with Tailscale active and again after reboot.
-For later page updates copy public/index.html into the same public folder.
+For later updates push main after configuring the pi-infrastructure deploy timer.
 
 ## Rollback on the Pi
 
@@ -30,21 +30,10 @@ cp .env.before-serve .env
 sudo docker compose up -d --no-build
 ```
 
-## Repository names
+## Backups
 
-The original local checkout moved to ~/repos/DepartureBoard. Its remote still uses the original GitHub name.
-After renaming the original GitHub repository to DepartureBoard, run these before reusing the old name.
-
-```bash
-cd ~/repos/DepartureBoard
-git remote set-url origin git@github.com:kevanoovitch/DepartureBoard.git
-sed -i 's|kevanoovitch/PI-dashboard|kevanoovitch/DepartureBoard|g' package.json
-git remote -v
-```
-
-Recreate the Python virtual environment with uv sync if existing scripts point to the old directory.
-The new dashboard has no remote. Use a separate empty private repository for it.
-
-## Automatic deployments
-
-See [deployment instructions](deploy/README.md) for the one-time Pi setup and rollback.
+Deployment and backup tooling lives in the separate pi-infrastructure repository.
+Run its installer before publishing public/backups.js and public/index.html.
+The /backups/ route on the dashboard origin lists verified Pi restore points
+and accepts manual backup requests. Restrict dashboard access to trusted tailnet
+users. Restore is deliberately an operator action over SSH.

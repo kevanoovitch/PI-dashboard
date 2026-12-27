@@ -21,6 +21,7 @@ strong{font-size:clamp(24px,5vw,34px);letter-spacing:-.04em}
 span{display:block;font-size:15px;margin-top:3px}
 .art{margin-left:auto;width:27%;transform:rotate(-14deg)}
 footer{margin-top:24px;font-size:13px}
+h2{margin:36px 0 4px;font-size:23px}article{display:flex;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid #33454e}article div{flex:1}small,summary,li{font-size:14px;color:#abc1ca}summary{cursor:pointer;margin-top:8px}button{color:#8ce5ce;background:transparent;border:1px solid #548f84;padding:10px 14px;border-radius:20px;cursor:pointer}button:disabled{opacity:.55}ul{padding-left:16px}article span{font-size:14px}
 </style>
 <main>
 <header>
@@ -51,6 +52,10 @@ pi-server <time></time>
 <text x="80" y="79" text-anchor="middle" fill="#824329" font-size="29" font-weight="700">kr</text>
 </svg>
 </a>
+<h2>Pi backups</h2>
+<small>Verified snapshots on pi-server · Times shown in your time zone</small>
+<section id="backups">Checking backups…</section>
+<script src="backups.js" defer></script>
 <footer>Private · Tailscale</footer>
 </main>
 <script>
