@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pi Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b22;color:#eef6f5;font:17px/1.5 system-ui,sans-serif}
+main{width:min(90%,740px);margin:clamp(36px,12vh,130px) auto}
+header,footer,a{display:flex;align-items:center;gap:14px}
+header,footer{font:14px monospace;color:#abc1ca}
+header{border-bottom:1px solid #33454e;padding-bottom:22px}
+header svg{color:#8ce5ce}
+time{margin-left:auto}
+h1{font-size:clamp(38px,7vw,62px);letter-spacing:-.05em;margin:48px 0 24px}
+a{position:relative;overflow:hidden;padding:clamp(20px,5vw,36px);background:#d7f0dd;color:#133831;text-decoration:none;border-radius:24px;min-height:180px;transition:background .2s}
+a:hover,a:focus-visible{background:#a7e7c7;outline:3px solid white;outline-offset:4px}
+strong{font-size:clamp(24px,5vw,34px);letter-spacing:-.04em}
+span{display:block;font-size:15px;margin-top:3px}
+.art{margin-left:auto;width:27%;transform:rotate(-14deg)}
+footer{margin-top:24px;font-size:13px}
+</style>
+<main>
+<header>
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+<rect x="2" y="3" width="22" height="8" rx="3"/><rect x="2" y="15" width="22" height="8" rx="3"/><path d="M6 7h3M6 19h3"/></svg>
+pi-server <time></time>
+</header>
+<h1>My apps</h1>
+<a href="https://pi-server.tail585872.ts.net:8443/">
+<div><strong>MealPlanner ↗</strong><span>Recipes &amp; meal plans</span></div>
+<svg class="art" viewBox="0 0 160 140" aria-hidden="true">
+<circle cx="80" cy="70" r="56" fill="#ffffef"/>
+<circle cx="80" cy="70" r="44" stroke="#abd3b7" fill="none" stroke-width="2"/>
+<path d="M14 23v30q0 12 9 12t9-12V23M23 23v96M139 119V26q-14 16-12 49h12" fill="none" stroke="#236052" stroke-width="5" stroke-linecap="round"/>
+<path d="M81 64Q54 62 59 36Q88 41 81 64M83 64Q82 42 108 44Q104 67 83 64" fill="#368561"/>
+<circle cx="77" cy="80" r="20" fill="#ef7954"/><circle cx="98" cy="78" r="12" fill="#ffc15b"/>
+</svg>
+</a>
+<footer>Private · Tailscale</footer>
+</main>
+<script>
+document.querySelector('time').textContent = new Date().toLocaleDateString(undefined, {weekday:'short',month:'short',day:'numeric'})
+</script>
+</html>
